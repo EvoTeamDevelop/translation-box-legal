@@ -35,12 +35,11 @@
     </section>
     <section id="broken" hidden>
         <h1>This invite link is broken</h1>
-        <p>Ask your friend for their six-character friend code and add it in the app under Profile → Friends.</p>
+        <p>Ask your friend for their six-character friend code and add it on the Friends tab of the app.</p>
     </section>
 </main>
 <script>
-    // Set once the app is live in the App Store, e.g. "https://apps.apple.com/app/id1234567890".
-    const APP_STORE_URL = "";
+    const APP_STORE_URL = "https://apps.apple.com/app/id6752811271";
     // Copied as is: the app spots a link on the clipboard on its first launch
     // and takes the code from it (src/modules/invite.rs).
     const INVITE_PAGE_URL = "https://evoteamdevelop.github.io/translation-box-legal/invite/";
@@ -57,6 +56,7 @@
         document.getElementById("open").href = "translationbox://friend/" + code;
 
         const status = document.getElementById("status");
+        let told = false;
         document.getElementById("get").addEventListener("click", async () => {
             // Copying has to happen inside the tap.
             let copied = false;
@@ -65,13 +65,13 @@
                 copied = true;
             } catch (e) {}
 
-            if (APP_STORE_URL) {
+            if (copied || told) {
                 location.href = APP_STORE_URL;
-            } else {
-                status.textContent = copied
-                    ? "Invite copied. The App Store link is coming soon."
-                    : "The App Store link is coming soon. Keep the code above.";
+                return;
             }
+            // Without the copy the code is all the friend has: say so before leaving.
+            told = true;
+            status.textContent = "The invite could not be copied. Remember the code above and add it on the Friends tab, then tap Get Translation Box again.";
         });
     }
 </script>
